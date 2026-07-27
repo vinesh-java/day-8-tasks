@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 8 tasks</title>
+</head>
+
+<body>
+    <script>
+        const shoppingStore = {
+
+            storeName: "TechMart",
+
+            location: "Bangalore",
+
+
+
+            categories: [
+                {
+
+                    id: 1,
+
+                    name: "Electronics",
+
+
+
+                    manager: {
+
+                        id: 101,
+
+                        name: "Arun",
+
+                        experience: 10
+                    },
+
+
+
+                    products: [
+                        {
+
+                            id: 1001,
+
+                            name: "Laptop",
+
+                            brand: "Dell",
+
+                            price: 65000,
+
+                            stock: 20,
+
+
+
+                            specifications: {
+
+                                ram: "16GB",
+
+                                storage: "512GB SSD",
+
+                                processor: "Intel i7"
+                            },
+
+
+
+                            ratings: [
+                                5,
+                                4,
+                                5,
+                                4,
+                                5
+                            ],
+
+
+
+                            reviews: [
+                                {
+
+                                    customer: "Madhan",
+
+                                    rating: 5,
+
+                                    comment: "Excellent laptop"
+                                },
+                                {
+
+                                    customer: "Priya",
+
+                                    rating: 4,
+
+                                    comment: "Worth the money"
+                                }
+                            ]
+                        },
+                        {
+
+                            id: 1002,
+
+                            name: "Mobile",
+
+                            brand: "Samsung",
+
+                            price: 32000,
+
+                            stock: 35,
+
+
+
+                            specifications: {
+
+                                ram: "8GB",
+
+                                storage: "256GB",
+
+                                processor: "Snapdragon 8 Gen 2"
+                            },
+
+
+
+                            ratings: [
+                                5,
+                                5,
+                                4,
+                                5
+                            ],
+
+
+
+                            reviews: [
+                                {
+
+                                    customer: "Rahul",
+
+                                    rating: 5,
+
+                                    comment: "Amazing camera"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+
+                    id: 2,
+
+                    name: "Home Appliances",
+
+
+
+                    manager: {
+
+                        id: 102,
+
+                        name: "Suresh",
+
+                        experience: 15
+                    },
+
+
+
+                    products: [
+                        {
+
+                            id: 2001,
+
+                            name: "Refrigerator",
+
+                            brand: "LG",
+
+                            price: 45000,
+
+                            stock: 15,
+
+
+
+                            specifications: {
+
+                                capacity: "350L",
+
+                                energyRating: "5 Star"
+                            },
+
+
+
+                            ratings: [
+                                5,
+                                4,
+                                4
+                            ],
+
+
+
+                            reviews: [
+                                {
+
+                                    customer: "Kiran",
+
+                                    rating: 5,
+
+                                    comment: "Very spacious"
+                                }
+                            ]
+                        },
+                        {
+
+                            id: 2002,
+
+                            name: "Washing Machine",
+
+                            brand: "IFB",
+
+                            price: 28000,
+
+                            stock: 10,
+
+
+
+                            specifications: {
+
+                                type: "Front Load",
+
+                                capacity: "8kg"
+                            },
+
+
+
+                            ratings: [
+                                4,
+                                5,
+                                4
+                            ],
+
+
+
+                            reviews: [
+                                {
+
+                                    customer: "Divya",
+
+                                    rating: 4,
+
+                                    comment: "Good performance"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+
+
+        // Use methods like map(), filter(), find(), reduce(), some(), every(), sort(), flatMap(), includes(), etc.
+        // console.log("========== 1. Find all products whose price is greater than ₹30,000.=========")
+
+        // const findAllProducts=(shoppingStore)=>{
+        //     let result=[];
+        //     for(const category of shoppingStore.categories){
+        //         // console.log(category)
+        //         for(const prod of category.products){
+        //             if(prod.price>30000){
+        //                 result.push(prod)
+        //             }
+        //         }
+        //     }
+        //     console.log(result)
+
+
+        // }
+        //findAllProducts(shoppingStore)
+
+
+
+        // console.log("========== 2. Find the most expensive product using reduce(). =========")
+        // const findMostExpensiveProduct=(shoppingStore)=>{
+        //     const mostExpProd=shoppingStore.categories.reduce((maxProd, cate)=>{
+        //         return cate.products.reduce((max, prod)=>{
+        //             if(prod.price>max.price){
+        //                 return prod
+        //             }
+        //             return max
+        //         },maxProd)
+        //     },shoppingStore.categories[0].products[0])
+        //     console.log(mostExpProd)    
+        // }
+        // findMostExpensiveProduct(shoppingStore);
+        
+
+
+        // console.log("========== 3. Calculate the total inventory value (price × stock) of all products. =========")
+        // const calculateTotInvValue=(shoppingStore)=>{
+        //     const result=shoppingStore.categories.reduce((totCate, cate)=>{
+
+        //     const cateTot= cate.products.reduce((tot,prod)=>{
+        //       return  tot+(prod.price*prod.stock)
+
+        //     },0)
+        //     return totCate+cateTot
+        // },0)
+        // console.log(result)
+        // }
+        // calculateTotInvValue(shoppingStore)
+
+
+
+        // console.log("========== 4. Return an array of all product names in uppercase. =========")
+        // const productNamesUpperCase=(shoppingStore)=>{
+        //     const upperCase=shoppingStore.categories.reduce((acc,cate)=>{
+        //          cate.products.forEach(element => {
+        //             acc.push(element.name.toUpperCase());
+        //         });
+        //         return acc;
+        //     },[])
+        //     console.log(upperCase)
+        // }
+        // productNamesUpperCase(shoppingStore)
+
+
+
+        // console.log("========== 5. Find the average rating of every product. =========")
+        // const findAverage=(shoppingStore)=>{
+        //     shoppingStore.categories.forEach(category => {
+        //         category.products.forEach(product=>{
+        //             const tot=product.ratings.reduce((sum, rating)=>{
+        //                 return sum+rating
+        //             },0)
+        //             const average=tot / product.ratings.length;
+        //             console.log(product.name, average)
+        //         });
+        //     });
+
+        // }
+        // findAverage(shoppingStore);
+
+
+
+        // console.log("========== 6. Find the manager whose name is 'Suresh'. =========")
+        // const findManager = () => {
+        //     const result = shoppingStore.categories.find(
+        //         category => category.manager.name === "Suresh"
+        //     );
+
+        //     console.log(result.manager);
+        // }
+
+        // findManager()
+
+
+
+        // console.log("========== 7. Check whether any product is out of stock using some(). =========")
+        // const checkWhetherOutofStock=(shoppingStore)=>{
+        //     const output=shoppingStore.categories.some(cate=>{
+        //         return cate.products.some(product=>{
+        //             return product.stock === 0;
+        //         });
+        //     });
+        //     console.log(output)
+        // };
+        // checkWhetherOutofStock(shoppingStore)
+
+
+
+        // console.log("========== 8. Check whether every product has at least one review using every(). =========")
+        //  const checkReview=(shoppingStore)=>{
+        //     const output=shoppingStore.categories.every(cate=>{
+        //         return cate.products.every(product=>{
+        //             return product.reviews.length>0;
+        //         });
+        //     });
+        //     console.log("atleast: ", output)
+        // };
+        // checkReview(shoppingStore)
+
+
+
+        // console.log("========== 9. Sort all products by price in descending order. =========")
+        // const priceDescendingOrder=(shoppingStore)=>{
+        //     shoppingStore.categories.forEach(category => {
+        //         category.products.sort((a,b)=> b.price-a.price)
+
+        //     });
+        //     console.log(shoppingStore)
+        // }
+        // priceDescendingOrder(shoppingStore)
+
+
+
+        // console.log("========== 10. Create a new array with the following structure: =========")
+        // console.log("{ productName, categoryName, managerName, averageRating, inventoryValue }")      
+
+        // const createNewArray = (shoppingStore) => {
+        //     const result = [];
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             let totalRating = 0;
+        //             for (const rating of product.ratings) {
+        //                 totalRating += rating;
+        //             }
+        //             const averageRating = totalRating / product.ratings.length;
+        //             result.push({
+        //                 productName: product.name,
+        //                 categoryName: category.name,
+        //                 managerName: category.manager.name,
+        //                 averageRating: averageRating,
+        //                 inventoryValue: product.price * product.stock
+        //             });
+        //         }
+        //     }
+        //     console.log(result);
+        // };
+
+        // createNewArray(shoppingStore);
+
+
+
+
+
+        // JavaScript Practice Tasks (Without Using Any Built-in Array Methods)
+
+        // console.log("========== 1. Print the names of all products. =========")
+        // const printAllProductNames = (shoppingStore) => {
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             console.log(product.name);
+        //         }
+        //     }
+        // };
+        // printAllProductNames(shoppingStore);
+
+        // console.log("========== 2. Find the product with the highest price. =========")
+        // const highestPriceProduct = (shoppingStore) => {
+        //     let highest = shoppingStore.categories[0].products[0];
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             if (product.price > highest.price) {
+        //                 highest = product;
+        //             }
+        //         }
+        //     }
+        //     console.log(highest);
+        // };
+        // highestPriceProduct(shoppingStore);
+
+
+
+        // console.log("========== 3. Find the product with the lowest stock. =========")
+        // const lowestStockOfProduct = (shoppingStore) => {
+        //     let lowest = shoppingStore.categories[0].products[0];
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             if (product.stock < lowest.stock) {
+        //                 lowest = product;
+        //             }
+        //         }
+        //     }
+        //     console.log(lowest);
+        // };
+        // lowestStockOfProduct(shoppingStore);
+
+
+
+        // console.log("========== 4. Count the total number of products. =========")
+        // const countNoofProducts = (shoppingStore) => {
+        //     let count = 0;
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             count++;
+        //         }
+        //     }
+        //     console.log(count);
+        // };
+        // countNoofProducts(shoppingStore);
+
+
+
+
+        // console.log("========== 5. Calculate the total inventory value of the store. =========")
+        // const totalInventoryValue = (shoppingStore) => {
+        //     let total = 0;
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             total += product.price * product.stock;
+        //         }
+        //     }
+        //     console.log(total);
+        // };
+        // totalInventoryValue(shoppingStore);
+
+
+
+
+        // console.log("========== 6. Print the names of all customers who have written reviews. =========")
+        // const printCustomerNames = (shoppingStore) => {
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             for (const review of product.reviews) {
+        //                 console.log(review.customerName);
+        //             }
+        //         }
+        //     }
+        // };
+        // printCustomerNames(shoppingStore);
+
+
+
+
+        // console.log("========== 7. Count how many products belong to each category. =========")
+        // const productCountsByCategory = (shoppingStore) => {
+        //     for (const category of shoppingStore.categories) {
+        //         let count = 0;
+        //         for (const product of category.products) {
+        //             count++;
+        //         }
+        //         console.log(category.name + " : " + count);
+        //     }
+        // };
+        // productCountsByCategory(shoppingStore);
+
+
+
+
+
+        // console.log("========== 8. Find the manager who has the maximum experience. =========")
+        // const highExperiencedManager = (shoppingStore) => {
+        //     let manager = shoppingStore.categories[0].manager;
+        //     for (const category of shoppingStore.categories) {
+        //         if (category.manager.experience > manager.experience) {
+        //             manager = category.manager;
+        //         }
+        //     }
+        //     console.log(manager);
+        // };
+        // highExperiencedManager(shoppingStore);
+
+
+
+
+
+        // console.log("========== 9. Print all unique brands (without duplicates). =========")
+        // const uniqueBrands = (shoppingStore) => {
+        //     const brands = [];
+        //     for (const category of shoppingStore.categories) {
+        //         for (const product of category.products) {
+        //             let found = false;
+        //             for (const brand of brands) {
+        //                 if (brand === product.brand) {
+        //                     found = true;
+        //                     break;
+        //                 }
+        //             }
+        //             if (!found) {
+        //                 brands.push(product.brand);
+        //             }
+        //         }
+        //     }
+        //     console.log(brands);
+        // };
+        // uniqueBrands(shoppingStore);
+
+
+
+
+
+        // console.log("========== 10. Create the following report object manually: =========")
+        // console.log(" { totalCategories, totalProducts, totalStock, totalReviews, totalInventoryValue, mostExpensiveProduct, cheapestProduct, managerWithHighestExperience")
+        // const objectReport = (shoppingStore) => {
+        //     let totalCategories = 0;
+        //     let totalProducts = 0;
+        //     let totalStock = 0;
+        //     let totalReviews = 0;
+        //     let totalInventoryValue = 0;
+        //     let mostExpensiveProduct = shoppingStore.categories[0].products[0];
+        //     let cheapestProduct = shoppingStore.categories[0].products[0];
+        //     let managerWithHighestExperience = shoppingStore.categories[0].manager;
+        //     for (const category of shoppingStore.categories) {
+        //         totalCategories++;
+        //         if (category.manager.experience > managerWithHighestExperience.experience) {
+        //             managerWithHighestExperience = category.manager;
+        //         }
+        //         for (const product of category.products) {
+        //             totalProducts++;
+        //             totalStock += product.stock;
+        //             totalInventoryValue += product.price * product.stock;
+        //             if (product.price > mostExpensiveProduct.price) {
+        //                 mostExpensiveProduct = product;
+        //             }
+        //             if (product.price < cheapestProduct.price) {
+        //                 cheapestProduct = product;
+        //             }
+        //             for (const review of product.reviews) {
+        //                 totalReviews++;
+        //             }
+        //         }
+        //     }
+        //     const report = {
+        //         totalCategories,
+        //         totalProducts,
+        //         totalStock,
+        //         totalReviews,
+        //         totalInventoryValue,
+        //         mostExpensiveProduct,
+        //         cheapestProduct,
+        //         managerWithHighestExperience
+        //     };
+        //     console.log(report);
+        // };
+        // objectReport(shoppingStore);
+
+    </script>
+</body>
+
+</html>
